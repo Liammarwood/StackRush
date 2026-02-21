@@ -1,0 +1,10 @@
+{
+  "name": "stackrush",
+  "version": "1.0.0",
+  "description": "Skill-based Tetris alternative – lines never clear",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["game", "tetris", "puzzle", "canvas"],
+  "license": "MIT"
+}

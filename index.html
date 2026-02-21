@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackRush</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+
+    <!-- Left panel -->
+    <div class="side-panel" id="panel-left">
+      <div class="panel-section">
+        <div class="label">SCORE</div>
+        <div id="score-display">0</div>
+      </div>
+      <div class="panel-section">
+        <div class="label">COMBO</div>
+        <div id="combo-display">×1.0</div>
+      </div>
+      <div class="panel-section">
+        <div class="label">SPEED</div>
+        <div id="speed-display">1.0×</div>
+      </div>
+      <div class="panel-section">
+        <div class="label">MODE</div>
+        <div id="mode-display">—</div>
+      </div>
+    </div>
+
+    <!-- Board -->
+    <div id="board-wrap">
+      <canvas id="board-canvas" width="300" height="600"></canvas>
+
+      <!-- Overlays -->
+      <div id="overlay" class="overlay active">
+
+        <div id="menu-screen" class="screen">
+          <h1>STACK RUSH</h1>
+          <p class="subtitle">Skill-Based Stacking Challenge</p>
+          <div class="mode-buttons">
+            <button class="mode-btn" data-mode="normal">
+              <span class="mode-name">NORMAL</span>
+              <span class="mode-desc">Classic challenge</span>
+            </button>
+            <button class="mode-btn" data-mode="zen">
+              <span class="mode-name">ZEN</span>
+              <span class="mode-desc">No speed changes</span>
+            </button>
+            <button class="mode-btn" data-mode="blitz">
+              <span class="mode-name">BLITZ</span>
+              <span class="mode-desc">2-minute high score</span>
+            </button>
+          </div>
+          <div class="controls-hint">
+            <p>← → Move &nbsp;|&nbsp; ↑ Rotate &nbsp;|&nbsp; ↓ Soft Drop</p>
+            <p>Space = Hard Drop &nbsp;|&nbsp; P = Pause</p>
+          </div>
+        </div>
+
+        <div id="pause-screen" class="screen" style="display:none">
+          <h2>PAUSED</h2>
+          <p class="hint">Press P to resume</p>
+        </div>
+
+        <div id="gameover-screen" class="screen" style="display:none">
+          <h2>GAME OVER</h2>
+          <div id="final-stats"></div>
+          <div class="go-buttons">
+            <button id="restart-btn" class="action-btn">PLAY AGAIN</button>
+            <button id="menu-btn" class="action-btn">MENU</button>
+          </div>
+        </div>
+
+      </div><!-- /overlay -->
+
+      <!-- Floating feedback popup -->
+      <div id="feedback-popup"></div>
+    </div><!-- /board-wrap -->
+
+    <!-- Right panel -->
+    <div class="side-panel" id="panel-right">
+      <div class="panel-section">
+        <div class="label">NEXT</div>
+        <canvas id="next-canvas" width="120" height="120"></canvas>
+      </div>
+      <div class="panel-section" id="blitz-section" style="display:none">
+        <div class="label">TIME</div>
+        <div id="timer-display">2:00</div>
+      </div>
+      <div class="panel-section">
+        <div class="label">PERFECT</div>
+        <div id="perfect-display">0</div>
+      </div>
+      <div class="panel-section" id="focus-section" style="display:none">
+        <div class="focus-badge">⚡ FOCUS</div>
+      </div>
+      <div class="controls-panel">
+        <div class="label">CONTROLS</div>
+        <div class="ctrl">← → Move</div>
+        <div class="ctrl">↑ Rotate</div>
+        <div class="ctrl">↓ Soft Drop</div>
+        <div class="ctrl">Space Hard Drop</div>
+        <div class="ctrl">P Pause</div>
+      </div>
+    </div>
+
+  </div><!-- /game-container -->
+
+  <script src="game.js"></script>
+</body>
+</html>
